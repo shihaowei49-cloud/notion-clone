@@ -1,0 +1,269 @@
+.table-block {
+  margin: 12px 0;
+  border: 1px solid #E9E9E7;
+  border-radius: 3px;
+  background: white;
+  overflow: hidden;
+}
+
+.table-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #F7F6F3;
+  border-bottom: 1px solid #E9E9E7;
+}
+
+.table-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #37352F;
+  background: white;
+  border: 1px solid #E9E9E7;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.table-button:hover {
+  background: #F7F6F3;
+}
+
+.table-container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.notion-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.notion-table thead {
+  background: #F7F6F3;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.notion-table th {
+  padding: 0;
+  border: 1px solid #E9E9E7;
+  font-weight: 500;
+  text-align: left;
+  min-width: 150px;
+}
+
+.table-index-header {
+  min-width: 60px !important;
+  width: 60px;
+  background: #FBFBFA;
+}
+
+.table-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  gap: 4px;
+}
+
+.table-header-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #37352F;
+  padding: 2px 4px;
+}
+
+.table-header-input:focus {
+  background: white;
+  border-radius: 2px;
+}
+
+.table-header-delete {
+  opacity: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9B9A97;
+  padding: 2px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  transition: all 0.15s;
+}
+
+.table-header-content:hover .table-header-delete {
+  opacity: 1;
+}
+
+.table-header-delete:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #37352F;
+}
+
+.table-column-type {
+  font-size: 11px;
+  color: #9B9A97;
+  padding: 0 8px 6px;
+}
+
+.table-type-select {
+  width: 100%;
+  font-size: 11px;
+  color: #9B9A97;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  text-transform: capitalize;
+  transition: all 0.15s;
+}
+
+.table-type-select:hover,
+.table-type-select:focus {
+  color: #37352F;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 2px;
+}
+
+.notion-table tbody tr {
+  transition: background-color 0.1s;
+}
+
+.notion-table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.notion-table td {
+  padding: 0;
+  border: 1px solid #E9E9E7;
+  min-height: 36px;
+  position: relative;
+}
+
+.table-index-cell {
+  background: #FBFBFA;
+  color: #9B9A97;
+  font-size: 12px;
+  text-align: center;
+  min-width: 60px !important;
+  width: 60px;
+  padding: 8px 4px;
+}
+
+.table-row-delete {
+  display: none;
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  cursor: pointer;
+  color: #9B9A97;
+  padding: 2px;
+  border-radius: 2px;
+  transition: all 0.15s;
+}
+
+.table-index-cell:hover .table-row-delete {
+  display: block;
+}
+
+.table-row-delete:hover {
+  background: white;
+  color: #EB5757;
+}
+
+.table-cell-content {
+  padding: 8px 12px;
+  min-height: 36px;
+  cursor: text;
+  color: #37352F;
+}
+
+.table-cell-content:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.table-cell-input {
+  width: 100%;
+  height: 100%;
+  padding: 8px 12px;
+  border: 2px solid #2383E2;
+  outline: none;
+  font-size: 14px;
+  color: #37352F;
+  background: white;
+}
+
+.table-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  margin: 0 12px;
+}
+
+/* Select and Multi-select */
+.table-cell-select,
+.table-cell-multiselect {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid #2383E2;
+  outline: none;
+  font-size: 14px;
+  color: #37352F;
+  background: white;
+  border-radius: 3px;
+}
+
+.table-cell-multiselect {
+  min-height: 60px;
+}
+
+.select-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(35, 131, 226, 0.1);
+  color: #2383E2;
+  border: 1px solid rgba(35, 131, 226, 0.2);
+  border-radius: 3px;
+  margin: 2px;
+  line-height: 1.4;
+}
+
+.multi-select-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 20px;
+}
+
+/* URL links */
+.cell-url {
+  color: #2383E2;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.cell-url:hover {
+  text-decoration: underline;
+}
+
+/* Empty state */
+.notion-table tbody tr:empty::after {
+  content: "Empty";
+  color: #9B9A97;
+  font-style: italic;
+}

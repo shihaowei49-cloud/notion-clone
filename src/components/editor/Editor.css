@@ -1,0 +1,48 @@
+.editor {
+  flex: 1;
+  overflow-y: auto;
+  background: white;
+}
+
+.editor-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 96px;
+}
+
+.editor-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 16px;
+}
+
+.page-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  outline: none;
+  color: #37352F;
+}
+
+.page-title:empty:before {
+  content: attr(data-placeholder);
+  color: #9B9A97;
+}
+
+.blocks-container {
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .editor-content {
+    padding: 40px 24px;
+  }
+
+  .page-title {
+    font-size: 32px;
+  }
+}

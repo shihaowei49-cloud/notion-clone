@@ -1,0 +1,112 @@
+.inline-format-menu {
+  position: absolute;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  padding: 4px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.format-buttons {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.format-btn {
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #37352F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  transition: background-color 0.15s ease;
+}
+
+.format-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.format-btn:active {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.format-btn strong,
+.format-btn em,
+.format-btn u,
+.format-btn s {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.1);
+  margin: 0 4px;
+}
+
+.color-picker {
+  background: white;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.color-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.color-section-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: #787774;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.color-option {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  padding: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  transition: all 0.15s ease;
+}
+
+.color-option:hover {
+  border-color: rgba(35, 131, 226, 0.5);
+  transform: scale(1.05);
+}
+
+.color-option.bg-option {
+  border: 2px solid rgba(0, 0, 0, 0.1);
+}

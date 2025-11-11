@@ -1,0 +1,353 @@
+.block-wrapper {
+  margin: 2px 0;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: all 0.15s ease;
+  border-left: 2px solid transparent;
+}
+
+.block-wrapper:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+  border-left-color: rgba(55, 53, 47, 0.16);
+}
+
+.block-wrapper.dragging {
+  opacity: 0.4;
+  background-color: rgba(35, 131, 226, 0.05);
+}
+
+.block-wrapper.drag-over {
+  background-color: rgba(35, 131, 226, 0.1);
+  border-left-color: rgba(35, 131, 226, 0.6);
+  border-radius: 3px;
+  position: relative;
+}
+
+.block-wrapper.drag-over::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2383E2 0%, rgba(35, 131, 226, 0.5) 100%);
+  border-radius: 2px;
+  animation: dropIndicatorPulse 1s ease-in-out infinite;
+}
+
+@keyframes dropIndicatorPulse {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.drag-handle {
+  opacity: 0;
+  color: #9B9A97;
+  font-size: 12px;
+  cursor: grab;
+  padding: 3px 2px;
+  user-select: none;
+  flex-shrink: 0;
+  transition: opacity 0.1s;
+}
+
+.block-wrapper:hover .drag-handle {
+  opacity: 1;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.block-wrapper > *:not(.drag-handle) {
+  flex: 1;
+  min-width: 0;
+}
+
+.block-content {
+  outline: none;
+  padding: 3px 2px;
+  min-height: 1.5em;
+  line-height: 1.5;
+  transition: background-color 0.1s ease;
+}
+
+.block-content:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.block-content:focus {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.block-content:empty:before {
+  content: attr(data-placeholder);
+  color: #9B9A97;
+  pointer-events: none;
+}
+
+/* Headings */
+h1.block-content {
+  font-size: 2em;
+  font-weight: 700;
+  margin: 2px 0 1px;
+  line-height: 1.2;
+}
+
+h2.block-content {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin: 2px 0 1px;
+  line-height: 1.3;
+}
+
+h3.block-content {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin: 2px 0 1px;
+  line-height: 1.4;
+}
+
+/* Paragraph */
+p.block-content {
+  font-size: 16px;
+  margin: 1px 0;
+}
+
+/* Lists */
+.list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.list-item .bullet,
+.list-item .number {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #37352F;
+  user-select: none;
+}
+
+.list-item .bullet {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.list-item .number {
+  font-weight: 500;
+  min-width: 24px;
+}
+
+.list-item .block-content {
+  flex: 1;
+  padding: 0;
+}
+
+/* Todo */
+.list-item.todo {
+  align-items: center;
+}
+
+.list-item.todo input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.list-item.todo .block-content.checked {
+  text-decoration: line-through;
+  color: #9B9A97;
+}
+
+/* Code */
+pre.block-content {
+  background-color: #F7F6F3;
+  border: 1px solid #E9E9E7;
+  border-radius: 3px;
+  padding: 12px;
+  font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 14px;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 4px 0;
+}
+
+pre.block-content code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #EB5757;
+}
+
+/* Quote */
+.block-quote {
+  border-left: 3px solid #37352F;
+  padding-left: 16px;
+  margin: 4px 0;
+  color: #37352F;
+  font-style: italic;
+}
+
+.block-quote .block-content {
+  padding: 0;
+}
+
+/* Toggle */
+.toggle-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.toggle-icon {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 3px;
+  color: #787774;
+  font-size: 14px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  transform: rotate(0deg);
+  user-select: none;
+}
+
+.toggle-icon.collapsed {
+  transform: rotate(-90deg);
+}
+
+.toggle-icon:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #37352F;
+}
+
+.toggle-item .block-content {
+  flex: 1;
+  padding: 0;
+}
+
+/* Callout */
+.block-callout {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 3px;
+  margin: 4px 0;
+  background-color: rgba(241, 241, 239, 0.6);
+  border: 1px solid transparent;
+}
+
+.block-callout .callout-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  user-select: none;
+}
+
+.block-callout .callout-content {
+  flex: 1;
+  outline: none;
+  padding: 0;
+  background: transparent;
+  min-height: 1.5em;
+  line-height: 1.5;
+}
+
+.block-callout .callout-content:empty:before {
+  content: attr(data-placeholder);
+  color: #9B9A97;
+  pointer-events: none;
+}
+
+/* Callout styles */
+.callout-info {
+  background-color: rgba(219, 237, 255, 0.3);
+  border-color: rgba(35, 131, 226, 0.3);
+}
+
+.callout-warning {
+  background-color: rgba(255, 244, 229, 0.5);
+  border-color: rgba(255, 163, 68, 0.3);
+}
+
+.callout-success {
+  background-color: rgba(219, 237, 219, 0.3);
+  border-color: rgba(46, 170, 46, 0.3);
+}
+
+.callout-error {
+  background-color: rgba(255, 235, 230, 0.5);
+  border-color: rgba(235, 87, 87, 0.3);
+}
+
+.callout-default {
+  background-color: rgba(241, 241, 239, 0.6);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Divider */
+.block-divider {
+  border: none;
+  border-top: 1px solid #E9E9E7;
+  margin: 16px 0;
+  height: 1px;
+}
+
+/* Page Block */
+.page-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 4px 0;
+  background-color: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.page-block:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.12);
+  transform: translateX(2px);
+}
+
+.page-block-icon {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.page-block-title {
+  font-size: 14px;
+  color: #37352F;
+  font-weight: 500;
+}
+
+.page-block-empty {
+  padding: 8px 12px;
+  color: #9B9A97;
+  font-size: 14px;
+  font-style: italic;
+}
